@@ -1,0 +1,41 @@
+{
+  "dados_pessoais": {
+    "nome": "Seu Nome Completo",
+    "cargo": "Desenvolvedor Full Stack",
+    "email": "seu.email@exemplo.com",
+    "telefone": "(11) 99999-9999",
+    "linkedin": "linkedin.com/in/seu-perfil",
+    "github": "github.com/seu-usuario",
+    "localizacao": "São Paulo, SP",
+    "site": "www.seusite.com.br"
+  },
+  "resumo": "Desenvolvedor apaixonado por tecnologia com X anos de experiência em... (Breve resumo focado em resultados e tecnologias principais).",
+  "experiencias": [
+    {
+      "empresa": "Nome da Empresa",
+      "cargo": "Desenvolvedor Sênior",
+      "periodo": "Jan 2020 - Presente",
+      "descricao": "Responsável por... Liderança técnica de... Tecnologias: Python, React, AWS.",
+      "conquistas": [
+        "Redução de 20% no tempo de carregamento da página principal.",
+        "Implementação de pipeline CI/CD automatizado."
+      ]
+    }
+  ],
+  "formacao": [
+    {
+      "instituicao": "Universidade X",
+      "curso": "Ciência da Computação",
+      "conclusao": "2018"
+    }
+  ],
+  "habilidades": {
+    "linguagens": ["Python", "JavaScript", "TypeScript"],
+    "frameworks": ["Django", "FastAPI", "React", "Next.js"],
+    "ferramentas": ["Docker", "Git", "AWS", "Linux"]
+  },
+  "idiomas": [
+    {"lingua": "Português", "nivel": "Nativo"},
+    {"lingua": "Inglês", "nivel": "Avançado"}
+  ]
+}
