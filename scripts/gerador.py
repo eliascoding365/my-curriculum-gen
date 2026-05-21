@@ -8,7 +8,8 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
     from weasyprint import HTML
     HAS_WEASYPRINT = True
-except ImportError:
+except ImportError as e:
+    print(f"Erro ao importar WeasyPrint: {e}")
     HAS_WEASYPRINT = False
 
 def carregar_dados(caminho_json):

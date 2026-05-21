@@ -1,5 +1,6 @@
 import os
 import json
+import sys
 import google.generativeai as genai
 from dotenv import load_dotenv
 
@@ -18,7 +19,7 @@ if not API_KEY:
 genai.configure(api_key=API_KEY)
 
 def otimizar_curriculo(descricao_vaga, perfil_mestre):
-    model = genai.GenerativeModel('gemini-2.0-flash')
+    model = genai.GenerativeModel('gemini-flash-latest')
     
     prompt_path = os.path.join('config', 'prompt.txt')
     if os.path.exists(prompt_path):
@@ -75,7 +76,7 @@ def main():
         print(f"Currículo otimizado com sucesso em {output_cv_json}! Gerando PDF...")
         
         import subprocess
-        subprocess.run(["python3", "scripts/gerador.py"])
+        subprocess.run([sys.executable, "scripts/gerador.py"])
     else:
         print("Falha na otimização.")
 
