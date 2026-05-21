@@ -3,3 +3,7 @@ output/
 __pycache__/
 *.pyc
 .env
+data/master_profile.json
+data/my-cv.json
+data/vaga.txt
+config/.env
