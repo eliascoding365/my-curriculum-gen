@@ -15,6 +15,7 @@ INSTRUÇÕES:
 4. Nas "habilidades", reorganize e destaque as que a vaga pede primeiro.
 5. NÃO invente experiências que o candidato não possui. Apenas destaque o que ele já tem.
 6. Retorne APENAS o JSON resultante no mesmo formato do MASTER PROFILE.
+7. Todo o conteúdo textual do JSON (resumo, descrições de experiências, conquistas, cargos, etc.) deve ser gerado no idioma: {idioma}.
 
 REGRAS DE FORMATO:
 - Retorne apenas o código JSON puro, sem explicações ou markdown.

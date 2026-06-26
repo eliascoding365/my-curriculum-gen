@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — {{ dados_pessoais.nome }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:        #181818;
+      --ink-mid:    #3f3f3f;
+      --ink-muted:  #7a7a7a;
+      --accent:     #1a4f96;
+      --rule:       #dedede;
+      --page:       #ffffff;
+      --max:        800px;
+      --pad-h:      50px;
+      --pad-v:      40px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      margin: 20px;
+      size: A4;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #eeece7;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .page {
+      background: var(--page);
+      width: 100%;
+      max-width: var(--max);
+      padding: var(--pad-v) var(--pad-h) 50px;
+    }
+
+    .header {
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .name {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 46px;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-size: 12px;
+      color: var(--ink-mid);
+      font-weight: 300;
+    }
+
+    .contacts a {
+      color: var(--ink-mid);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--rule);
+      transition: color 0.15s;
+    }
+
+    .contacts a:hover { color: var(--accent); }
+
+    section { margin-bottom: 30px; }
+    section:last-child { margin-bottom: 0; }
+
+    .section-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--rule);
+    }
+
+    .summary {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-mid);
+      font-weight: 300;
+      max-width: 96%;
+    }
+
+    .job {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 0.5px solid var(--rule);
+    }
+
+    .job:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .job-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .job-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.1px;
+    }
+
+    .job-date {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 400;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .job-company {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+    }
+
+    .job-desc {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-mid);
+      font-weight: 300;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-row {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .skill-cat {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      width: 100px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .skill-values {
+      font-size: 12.5px;
+      color: var(--ink-mid);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 0.5px solid var(--rule);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .edu-degree {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 12px;
+      color: var(--ink-mid);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    .edu-year {
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 0.5px solid var(--rule);
+    }
+
+    .lang-item:last-child { border-bottom: none; }
+
+    .lang-name { font-weight: 500; color: var(--ink); }
+    .lang-level { font-weight: 300; color: var(--ink-muted); font-size: 12px; }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .page { 
+        padding: var(--pad-v) var(--pad-h); 
+        box-shadow: none;
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root { --pad-h: 24px; }
+      .name { font-size: 34px; }
+      .job-meta { flex-direction: column; gap: 2px; }
+      .job-date { margin-left: 0; }
+      .skill-row { flex-direction: column; gap: 4px; }
+      .skill-cat { width: auto; }
+      .edu-item { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+<article class="page">
+
+  <header class="header">
+    <h1 class="name">{{ dados_pessoais.nome }}</h1>
+    <p class="role">{{ dados_pessoais.cargo }}</p>
+    <div class="contacts">
+      <span>{{ dados_pessoais.localizacao }}</span>
+      {% if dados_pessoais.email %}
+      <a href="mailto:{{ dados_pessoais.email }}">{{ dados_pessoais.email }}</a>
+      {% endif %}
+      {% if dados_pessoais.telefone %}
+      <span>{{ dados_pessoais.telefone }}</span>
+      {% endif %}
+      {% if dados_pessoais.linkedin %}
+      <a href="https://{{ dados_pessoais.linkedin }}">linkedin.com/in/{{ dados_pessoais.linkedin.split('/')[-1] }}</a>
+      {% endif %}
+      {% if dados_pessoais.github %}
+      <a href="https://{{ dados_pessoais.github }}">github.com/{{ dados_pessoais.github.split('/')[-1] }}</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if resumo %}
+  <section id="resumo">
+    <h2 class="section-label">Professional Summary</h2>
+    <p class="summary">{{ resumo }}</p>
+  </section>
+  {% endif %}
+
+  {% if experiencias %}
+  <section id="experiencia">
+    <h2 class="section-label">Professional Experience</h2>
+    {% for exp in experiencias %}
+    <div class="job">
+      <div class="job-meta">
+        <span class="job-title">{{ exp.cargo }}</span>
+        <span class="job-date">{{ exp.periodo }}</span>
+      </div>
+      <p class="job-company">{{ exp.empresa }}</p>
+      <div class="job-desc">
+        {{ exp.descricao }}
+        {% if exp.conquistas %}
+        <br>
+        {% for conquista in exp.conquistas %}
+        • {{ conquista }}<br>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if projetos %}
+  <section id="projetos">
+    <h2 class="section-label">Featured Projects</h2>
+    {% for proj in projetos %}
+    <div class="job">
+      <div class="job-meta">
+        <span class="job-title">{{ proj.nome }}</span>
+        {% if proj.link %}
+        <a href="https://{{ proj.link }}" class="job-date">{{ proj.link }}</a>
+        {% endif %}
+      </div>
+      <p class="job-desc">{{ proj.descricao }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if habilidades %}
+  <section id="habilidades">
+    <h2 class="section-label">Technical Skills</h2>
+    <div class="skills-grid">
+      {% if habilidades.linguagens %}
+      <div class="skill-row">
+        <span class="skill-cat">Languages</span>
+        <span class="skill-values">{{ habilidades.linguagens | join(', ') }}</span>
+      </div>
+      {% endif %}
+      {% if habilidades.frameworks %}
+      <div class="skill-row">
+        <span class="skill-cat">Frameworks</span>
+        <span class="skill-values">{{ habilidades.frameworks | join(', ') }}</span>
+      </div>
+      {% endif %}
+      {% if habilidades.dados_cloud %}
+      <div class="skill-row">
+        <span class="skill-cat">Data & Cloud</span>
+        <span class="skill-values">{{ habilidades.dados_cloud | join(', ') }}</span>
+      </div>
+      {% endif %}
+      {% if habilidades.ferramentas %}
+      <div class="skill-row">
+        <span class="skill-cat">Tools</span>
+        <span class="skill-values">{{ habilidades.ferramentas | join(', ') }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if formacao %}
+  <section id="formacao">
+    <h2 class="section-label">Education</h2>
+    {% for edu in formacao %}
+    <div class="edu-item">
+      <div>
+        <p class="edu-degree">{{ edu.curso }}</p>
+        <p class="edu-school">{{ edu.instituicao }}</p>
+      </div>
+      <span class="edu-year">{{ edu.conclusao }}</span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if cursos %}
+  <section id="cursos">
+    <h2 class="section-label">Courses & Certifications</h2>
+    {% for curso in cursos %}
+    <div class="edu-item">
+      <div>
+        <p class="edu-degree">{{ curso.nome }}</p>
+        <p class="edu-school">{{ curso.instituicao }}{% if curso.detalhe %} | {{ curso.detalhe }}{% endif %}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if idiomas %}
+  <section id="idiomas">
+    <h2 class="section-label">Languages</h2>
+    <div class="lang-list">
+      {% for idio in idiomas %}
+      <div class="lang-item">
+        <span class="lang-name">{{ idio.lingua }}</span>
+        <span class="lang-level">{{ idio.nivel }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+</article>
+</body>
+</html>

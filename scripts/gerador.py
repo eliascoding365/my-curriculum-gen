@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import argparse
 from jinja2 import Environment, FileSystemLoader
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,15 +22,15 @@ def gerar_html(dados, template_dir='templates', template_nome='template.html'):
     template = env.get_template(template_nome)
     return template.render(dados)
 
-def salvar_arquivos(html_content, dados):
+def salvar_arquivos(html_content, dados, lang='pt'):
     output_dir = 'output'
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
     
     nome_usuario = dados.get('dados_pessoais', {}).get('nome', 'Curriculo').replace(' ', '-')
     
-    pdf_filename = f"{nome_usuario}-Curriculum.pdf"
-    debug_filename = f"{nome_usuario}-Curriculum.html"
+    pdf_filename = f"{nome_usuario}-Curriculum-{lang.upper()}.pdf"
+    debug_filename = f"{nome_usuario}-Curriculum-{lang.upper()}.html"
     
     pdf_path = os.path.join(output_dir, pdf_filename)
     debug_path = os.path.join(output_dir, debug_filename)
@@ -47,17 +48,22 @@ def salvar_arquivos(html_content, dados):
         print("\n[Aviso] WeasyPrint não está instalado. PDF não foi gerado.")
 
 def main():
+    parser = argparse.ArgumentParser(description="Gerador de Currículo")
+    parser.add_argument('--lang', choices=['pt', 'en'], default='pt', help="Idioma do currículo (pt ou en)")
+    args = parser.parse_args()
+
     json_path = os.path.join('data', 'my-cv.json')
     template_dir = 'templates'
+    template_nome = 'template_en.html' if args.lang == 'en' else 'template.html'
     
     if not os.path.exists(json_path):
         print(f"Erro: Arquivo '{json_path}' não encontrado.")
         return
 
     dados = carregar_dados(json_path)
-    html_res = gerar_html(dados, template_dir=template_dir)
+    html_res = gerar_html(dados, template_dir=template_dir, template_nome=template_nome)
     
-    salvar_arquivos(html_res, dados)
+    salvar_arquivos(html_res, dados, lang=args.lang)
 
 if __name__ == "__main__":
     main()

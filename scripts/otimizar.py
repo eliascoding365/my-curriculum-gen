@@ -1,8 +1,10 @@
 import os
 import json
 import sys
+import argparse
 import google.generativeai as genai
 from dotenv import load_dotenv
+import subprocess
 
 env_path = os.path.join('config', '.env')
 if os.path.exists(env_path):
@@ -18,7 +20,7 @@ if not API_KEY:
 
 genai.configure(api_key=API_KEY)
 
-def otimizar_curriculo(descricao_vaga, perfil_mestre):
+def otimizar_curriculo(descricao_vaga, perfil_mestre, lang='pt'):
     model = genai.GenerativeModel('gemini-flash-latest')
     
     prompt_path = os.path.join('config', 'prompt.txt')
@@ -27,11 +29,12 @@ def otimizar_curriculo(descricao_vaga, perfil_mestre):
             prompt_template = f.read()
     else:
         print("Aviso: prompt.txt não encontrado. Usando prompt padrão.")
-        prompt_template = "Adapte este perfil {master_profile} para esta vaga {descricao_vaga} e retorne apenas o JSON."
+        prompt_template = "Adapte este perfil {master_profile} para esta vaga {descricao_vaga} e retorne apenas o JSON. Responda no idioma: {idioma}."
 
     prompt = prompt_template.format(
         master_profile=json.dumps(perfil_mestre, indent=2, ensure_ascii=False),
-        descricao_vaga=descricao_vaga
+        descricao_vaga=descricao_vaga,
+        idioma='Inglês' if lang == 'en' else 'Português'
     )
 
     response = model.generate_content(prompt)
@@ -49,6 +52,10 @@ def otimizar_curriculo(descricao_vaga, perfil_mestre):
         return None
 
 def main():
+    parser = argparse.ArgumentParser(description="Otimizador de Currículo")
+    parser.add_argument('--lang', choices=['pt', 'en'], default='pt', help="Idioma do currículo (pt ou en)")
+    args = parser.parse_args()
+
     profile_path = os.path.join('data', 'master_profile.json')
     vaga_path = os.path.join('data', 'vaga.txt')
     output_cv_json = os.path.join('data', 'my-cv.json')
@@ -67,16 +74,15 @@ def main():
     with open(vaga_path, 'r', encoding='utf-8') as f:
         descricao_vaga = f.read()
 
-    print("Otimizando currículo com IA... Isso pode levar alguns segundos.")
-    dados_otimizados = otimizar_curriculo(descricao_vaga, perfil_mestre)
+    print(f"Otimizando currículo em {args.lang.upper()} com IA...")
+    dados_otimizados = otimizar_curriculo(descricao_vaga, perfil_mestre, lang=args.lang)
 
     if dados_otimizados:
         with open(output_cv_json, 'w', encoding='utf-8') as f:
             json.dump(dados_otimizados, f, indent=2, ensure_ascii=False)
         print(f"Currículo otimizado com sucesso em {output_cv_json}! Gerando PDF...")
         
-        import subprocess
-        subprocess.run([sys.executable, "scripts/gerador.py"])
+        subprocess.run([sys.executable, "scripts/gerador.py", "--lang", args.lang])
     else:
         print("Falha na otimização.")
 
