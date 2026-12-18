@@ -14,7 +14,7 @@ INSTRUÇÕES:
 3. Nas "experiencias", mantenha apenas as mais relevantes (no máximo 3) ou adapte as descrições para enfatizar tecnologias citadas na vaga.
 4. Nas "habilidades", reorganize e destaque as que a vaga pede primeiro.
 5. NÃO invente experiências que o candidato não possui. Apenas destaque o que ele já tem.
-6. Retorne APENAS o JSON resultante no mesmo formato do MASTER PROFILE.
+6. Retorne APENAS o JSON resultante no mesmo formato do MASTER PROFILE, mantendo EXATAMENTE os mesmos nomes de chaves (keys) em português (inclusive dentro de "habilidades": use apenas "linguagens", "frameworks", "dados_cloud" e "ferramentas" — nunca renomeie nem crie novas chaves).
 7. Todo o conteúdo textual do JSON (resumo, descrições de experiências, conquistas, cargos, etc.) deve ser gerado no idioma: {idioma}.
 
 REGRAS DE FORMATO:

@@ -80,6 +80,8 @@ def main():
     if dados_otimizados:
         with open(output_cv_json, 'w', encoding='utf-8') as f:
             json.dump(dados_otimizados, f, indent=2, ensure_ascii=False)
+        with open(os.path.join('data', 'my-cv.meta.json'), 'w', encoding='utf-8') as f:
+            json.dump({'lang': args.lang}, f)
         print(f"Currículo otimizado com sucesso em {output_cv_json}! Gerando PDF...")
         
         subprocess.run([sys.executable, "scripts/gerador.py", "--lang", args.lang])

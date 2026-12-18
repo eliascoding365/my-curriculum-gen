@@ -47,6 +47,30 @@ def salvar_arquivos(html_content, dados, lang='pt'):
     else:
         print("\n[Aviso] WeasyPrint não está instalado. PDF não foi gerado.")
 
+def verificar_json(json_path, lang):
+    """Avisa se o my-cv.json parece desatualizado ou em outro idioma."""
+    avisos = []
+
+    vaga_path = os.path.join('data', 'vaga.txt')
+    if os.path.exists(vaga_path) and os.path.getmtime(vaga_path) > os.path.getmtime(json_path):
+        avisos.append("'data/vaga.txt' é mais recente que 'data/my-cv.json' — o currículo NÃO foi adaptado à vaga atual.")
+
+    meta_path = os.path.join('data', 'my-cv.meta.json')
+    if os.path.exists(meta_path):
+        try:
+            with open(meta_path, 'r', encoding='utf-8') as f:
+                lang_json = json.load(f).get('lang')
+            if lang_json and lang_json != lang:
+                avisos.append(f"O conteúdo de 'data/my-cv.json' foi gerado em {lang_json.upper()}, mas você pediu {lang.upper()} (só os títulos do template mudam).")
+        except (OSError, ValueError):
+            pass
+
+    if avisos:
+        print("\n[!] ATENÇÃO:")
+        for a in avisos:
+            print(f"    - {a}")
+        print(f"    Para regenerar com IA: ./gerar.sh ia --lang {lang}\n")
+
 def main():
     parser = argparse.ArgumentParser(description="Gerador de Currículo")
     parser.add_argument('--lang', choices=['pt', 'en'], default='pt', help="Idioma do currículo (pt ou en)")
@@ -59,6 +83,8 @@ def main():
     if not os.path.exists(json_path):
         print(f"Erro: Arquivo '{json_path}' não encontrado.")
         return
+
+    verificar_json(json_path, args.lang)
 
     dados = carregar_dados(json_path)
     html_res = gerar_html(dados, template_dir=template_dir, template_nome=template_nome)

@@ -35,10 +35,10 @@ fi
 # 3. Execução
 if [ "$1" == "ia" ]; then
     echo "[-] Iniciando otimização com IA (Google Gemini)..."
-    $PYTHON_VENV scripts/otimizar.py
+    $PYTHON_VENV scripts/otimizar.py "${@:2}"
 else
     echo "[-] Gerando currículo padrão (data/my-cv.json)..."
-    $PYTHON_VENV scripts/gerador.py
+    $PYTHON_VENV scripts/gerador.py "$@"
 fi
 
 # 4. Resultado final
