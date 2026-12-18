@@ -124,6 +124,8 @@
       padding-bottom: 20px;
       margin-bottom: 20px;
       border-bottom: 0.5px solid var(--rule);
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     .job:last-child {
@@ -139,11 +141,31 @@
       margin-bottom: 3px;
     }
 
+    .job-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .job-title {
       font-size: 14.5px;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: -0.1px;
+    }
+
+    .job-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: #eef3f9;
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 0.5px solid #d2e0f2;
     }
 
     .job-date {
@@ -168,6 +190,32 @@
       line-height: 1.75;
       color: var(--ink-mid);
       font-weight: 300;
+    }
+
+    .job-bullets {
+      margin-top: 6px;
+      padding-left: 18px;
+      list-style-type: disc;
+    }
+
+    .job-bullets li {
+      margin-bottom: 4px;
+      line-height: 1.6;
+    }
+
+    .job-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .job-tech {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--ink-mid);
+    }
+
+    .job-tech strong {
+      font-weight: 600;
+      color: var(--ink);
     }
 
     /* ── SKILLS ── */
@@ -313,17 +361,26 @@
     {% for exp in experiencias %}
     <div class="job">
       <div class="job-meta">
-        <span class="job-title">{{ exp.cargo }}</span>
+        <div class="job-header-left">
+          <span class="job-title">{{ exp.cargo }}</span>
+          {% if exp.destaque %}
+          <span class="job-badge">{{ exp.destaque }}</span>
+          {% endif %}
+        </div>
         <span class="job-date">{{ exp.periodo }}</span>
       </div>
       <p class="job-company">{{ exp.empresa }}</p>
       <div class="job-desc">
         {{ exp.descricao }}
         {% if exp.conquistas %}
-        <br>
-        {% for conquista in exp.conquistas %}
-        • {{ conquista }}<br>
-        {% endfor %}
+        <ul class="job-bullets">
+          {% for conquista in exp.conquistas %}
+          <li>{{ conquista }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if exp.tecnologias %}
+        <p class="job-tech"><strong>Tecnologias:</strong> {{ exp.tecnologias | join(' • ') }}</p>
         {% endif %}
       </div>
     </div>
